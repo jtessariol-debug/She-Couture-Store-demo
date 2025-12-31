@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>She Couture Store | Moda Femenina</title>
+    <meta name="description" content="Tienda de ropa femenina premium en Plaza Dorada, Piantini. ¡Ser TÚ combina con todo!">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons (Lightweight) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            nude: '#F5F0EB',
+                            gold: '#C5A059',
+                            rose: '#E8D3D3',
+                            dark: '#2C2C2C',
+                            text: '#4A4A4A'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-in': 'slideIn 0.3s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAFAFA;
+            scroll-behavior: smooth;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A059;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a68545;
+        }
+        
+        /* Utility */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="font-sans text-brand-text relative">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#home" class="cursor-pointer z-50">
+                <!-- Official Logo with Fade-In Animation -->
+                <img 
+                    id="nav-logo" 
+                    src="https://i.postimg.cc/fWr7mGsC/Logo.jpg" 
+                    alt="She Couture Logo" 
+                    class="h-12 md:h-16 w-auto object-contain animate-fade-in rounded-sm shadow-sm transition-transform duration-300 hover:scale-105"
+                >
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-sm uppercase tracking-wider font-medium text-white hover:text-brand-gold transition-colors shadow-sm">Inicio</a>
+                <a href="#catalog" class="nav-link text-sm uppercase tracking-wider font-medium text-white hover:text-brand-gold transition-colors shadow-sm">Catálogo</a>
+                <a href="#about" class="nav-link text-sm uppercase tracking-wider font-medium text-white hover:text-brand-gold transition-colors shadow-sm">Nosotros</a>
+                <a href="#contact" class="nav-link text-sm uppercase tracking-wider font-medium text-white hover:text-brand-gold transition-colors shadow-sm">Contacto</a>
+            </div>
+
+            <!-- Icons -->
+            <div class="flex items-center space-x-4 z-50">
+                <button id="cart-btn" class="relative p-2 rounded-full transition-colors text-white hover:bg-white/10">
+                    <i data-lucide="shopping-bag" class="w-6 h-6 shadow-sm"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/4 -translate-y-1/4 bg-brand-gold rounded-full hidden">0</span>
+                </button>
+                
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-white">
+                    <i data-lucide="menu" class="w-6 h-6 shadow-sm"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col pt-24 px-6 space-y-6">
+            <a href="#home" class="mobile-link text-xl font-serif text-brand-dark border-b border-gray-100 pb-2">Inicio</a>
+            <a href="#catalog" class="mobile-link text-xl font-serif text-brand-dark border-b border-gray-100 pb-2">Catálogo</a>
+            <a href="#about" class="mobile-link text-xl font-serif text-brand-dark border-b border-gray-100 pb-2">Nosotros</a>
+            <a href="#contact" class="mobile-link text-xl font-serif text-brand-dark border-b border-gray-100 pb-2">Ubicación</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Fashion Background" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto animate-fade-in">
+            <p class="text-sm md:text-base tracking-[0.2em] uppercase mb-4 opacity-90">
+                Nueva Colección 2025
+            </p>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                SHE COUTURE STORE
+            </h1>
+            <p class="text-xl md:text-2xl font-light italic mb-8 text-brand-nude">
+                "¡Ser TÚ combina con todo!"
+            </p>
+            <a href="#catalog" class="inline-block bg-brand-gold text-white px-8 py-4 uppercase tracking-widest text-sm font-semibold hover:bg-white hover:text-brand-gold transition-all duration-300 transform hover:scale-105">
+                Ver Colección
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <span class="text-brand-gold text-sm font-bold uppercase tracking-widest mb-2 block">Nuestra Esencia</span>
+            <h2 class="font-serif text-3xl md:text-4xl text-brand-dark mb-6">Moda que inspira confianza</h2>
+            <p class="text-gray-600 leading-relaxed text-lg font-light">
+                En <strong>She Couture Store</strong>, creemos que la ropa es una extensión de tu personalidad. 
+                Nuestra selección está curada para la mujer moderna, elegante y segura de sí misma. 
+                Cada pieza en nuestra tienda cuenta una historia de sofisticación y estilo atemporal.
+            </p>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="py-20 bg-brand-nude">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl text-brand-dark mb-4">Colección Exclusiva</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto"></div>
+            </div>
+            
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Products will be injected here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h2 class="font-serif text-3xl text-brand-dark">Visítanos en Plaza Dorada</h2>
+                <p class="text-gray-600">
+                    Vive la experiencia She Couture en persona. Nuestro equipo de estilistas está listo para asesorarte 
+                    y ayudarte a encontrar el outfit perfecto para esa ocasión especial.
+                </p>
+                <div class="space-y-2 text-gray-600 font-light">
+                    <p class="flex items-center gap-2"><i data-lucide="map-pin" class="text-brand-gold w-5 h-5"></i> Plaza Dorada, 2do nivel, Piantini</p>
+                    <p class="flex items-center gap-2"><i data-lucide="clock" class="text-brand-gold w-5 h-5"></i> L-V: 10AM-8PM | S: 10AM-6PM | D: 10AM-3PM</p>
+                </div>
+                <a href="https://maps.app.goo.gl/7SpYzR6k38ngAny4A" target="_blank" class="inline-block border-b-2 border-brand-gold text-brand-dark pb-1 hover:text-brand-gold transition-colors mt-4">
+                    Ver en Google Maps &rarr;
+                </a>
+            </div>
+            <div class="aspect-video w-full rounded-sm overflow-hidden shadow-lg grayscale hover:grayscale-0 transition-all duration-700">
+                <a href="https://maps.app.goo.gl/7SpYzR6k38ngAny4A" target="_blank">
+                    <img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                         alt="Store Interior" 
+                         class="w-full h-full object-cover">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div class="text-center md:text-left">
+                    <!-- Footer Logo -->
+                    <div class="mb-6 flex justify-center md:justify-start">
+                        <img 
+                            src="https://i.postimg.cc/fWr7mGsC/Logo.jpg" 
+                            alt="She Couture Logo" 
+                            class="h-14 w-auto object-contain bg-white p-2 rounded-sm"
+                        >
+                    </div>
+                    <p class="text-gray-400 font-light italic mb-6">"¡Ser TÚ combina con todo!"</p>
+                    <a href="https://instagram.com/shecouturestore" target="_blank" class="inline-flex items-center gap-2 text-white hover:text-brand-gold transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i> @shecouturestore
+                    </a>
+                </div>
+                <div class="text-center md:text-left">
+                    <h3 class="text-sm font-bold uppercase tracking-widest mb-6 text-brand-nude">Ubicación</h3>
+                    <div class="flex flex-col gap-4 text-gray-300 font-light text-sm items-center md:items-start">
+                        <span class="flex items-center gap-2"><i data-lucide="map-pin" class="text-brand-gold w-4 h-4"></i> Plaza Dorada, 2do nivel, Piantini</span>
+                        <span class="flex items-center gap-2"><i data-lucide="phone" class="text-brand-gold w-4 h-4"></i> +1 (809) 481-6133</span>
+                    </div>
+                </div>
+                <div class="text-center md:text-right flex flex-col justify-center">
+                    <div class="bg-white/5 p-6 rounded-sm border border-white/10">
+                        <i data-lucide="heart" class="w-6 h-6 text-brand-rose mx-auto md:ml-auto md:mr-0 mb-4"></i>
+                        <p class="font-serif text-lg text-gray-200 italic leading-relaxed">
+                            "Colosenses 3:23 - Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres."
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center">
+                <p class="text-xs text-gray-500 uppercase tracking-widest">&copy; 2025 She Couture Store.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar-overlay" class="fixed inset-0 bg-black/50 z-[60] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl z-[70] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-brand-nude">
+            <h2 class="font-serif text-xl text-brand-dark flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i> Tu Carrito
+            </h2>
+            <button id="close-cart-btn" class="p-2 hover:bg-gray-200 rounded-full transition-colors">
+                <i data-lucide="x" class="w-5 h-5 text-gray-500"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Cart items injected here -->
+            <div class="h-full flex flex-col items-center justify-center text-center text-gray-400">
+                <i data-lucide="shopping-bag" class="w-16 h-16 mb-4 opacity-20"></i>
+                <p class="text-lg font-light">Tu carrito está vacío</p>
+            </div>
+        </div>
+        <div id="cart-footer" class="p-6 border-t border-gray-100 bg-gray-50 hidden">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-gray-600 font-light uppercase tracking-wider">Total</span>
+                <span id="cart-total" class="text-xl font-bold text-brand-dark">RD$ 0</span>
+            </div>
+            <button id="checkout-btn" class="w-full bg-green-600 text-white py-4 rounded-sm uppercase tracking-widest text-sm font-bold hover:bg-green-700 transition-colors flex items-center justify-center gap-2 shadow-lg hover:shadow-green-200">
+                Finalizar Pedido <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#" id="whatsapp-float" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-3 md:p-4 rounded-full shadow-2xl hover:bg-[#20bd5a] transition-all duration-300 z-50 hover:scale-110 hover:-rotate-6 flex items-center justify-center group" aria-label="Contactar por WhatsApp">
+        <svg viewBox="0 0 24 24" class="w-8 h-8 md:w-9 md:h-9 fill-current" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+        </svg>
+    </a>
+
+    <!-- Application Logic -->
+    <script>
+        // Store Data
+        const STORE_INFO = {
+            name: "She Couture Store",
+            phone: "18094816133", // Format for API
+            phoneDisplay: "+1 (809) 481-6133",
+            prefilledMessage: "Hola She Couture Store, vi su página web y me gustaría recibir más información sobre sus productos."
+        };
+
+        const PRODUCTS = [
+            { id: 1, name: "Vestido Floral Étereo", price: 4500, image: "https://i.postimg.cc/Hs3g69SF/f.jpg", sizes: ["S", "M", "L"], description: "Un diseño delicado con estampado floral que evoca feminidad y frescura.", category: "Vestidos" },
+            { id: 2, name: "Conjunto Satinado Champagne", price: 5800, image: "https://i.postimg.cc/kXwmTvjk/gg.jpg", sizes: ["S", "M"], description: "La elegancia hecha prenda. Tela satinada suave al tacto con un brillo sutil.", category: "Conjuntos" },
+            { id: 3, name: "Maxi Vestido Imperial", price: 6500, image: "https://i.postimg.cc/Dy5TxPC9/ggggg.jpg", sizes: ["M", "L", "XL"], description: "Corte fluido y majestuoso, ideal para eventos de tarde o cóctel.", category: "Gala" },
+            { id: 4, name: "Blusa Romántica Volantes", price: 3200, image: "https://i.postimg.cc/L6vpx3Cd/hhhh.jpg", sizes: ["S", "M", "L"], description: "Detalles en volantes que aportan movimiento y un toque chic a tu outfit diario.", category: "Blusas" },
+            { id: 5, name: "Jumpsuit Estructurado Nude", price: 4900, image: "https://i.postimg.cc/5NpVsS7b/hj.jpg", sizes: ["S", "M", "L"], description: "Silueta moderna que estiliza la figura. El color nude perfecto para combinar.", category: "Jumpsuits" },
+            { id: 6, name: "Vestido Cocktail Noir", price: 5200, image: "https://i.postimg.cc/TYQ6tJ7R/jjj.jpg", sizes: ["S", "M"], description: "El clásico vestido negro reinventado con cortes asimétricos modernos.", category: "Vestidos" },
+            { id: 7, name: "Vestido Midi Rosa Pastel", price: 3900, image: "https://i.postimg.cc/pXkHsJGW/Vestido.jpg", sizes: ["M", "L"], description: "Dulzura y sofisticación en una sola pieza. Perfecto para brunchs o citas.", category: "Vestidos" },
+            { id: 8, name: "Conjunto Ejecutivo Chic", price: 6200, image: "https://i.postimg.cc/J4KLp567/xxx.jpg", sizes: ["S", "M", "L", "XL"], description: "Empoderamiento visual. Un conjunto diseñado para la mujer líder moderna.", category: "Conjuntos" },
+            { id: 9, name: "Set Urbano Casual", price: 3500, image: "https://i.postimg.cc/Ss0FnTsD/conjunto.jpg", sizes: ["S", "M", "L"], description: "Comodidad sin sacrificar estilo. Ideal para un día de compras o paseo.", category: "Casual" },
+            { id: 10, name: "Blazer Dress Sofisticado", price: 6900, image: "https://i.postimg.cc/d1MPhH1n/h.jpg", sizes: ["M", "L"], description: "La fusión perfecta entre un blazer estructurado y un vestido femenino.", category: "Vestidos" }
+        ];
+
+        // State
+        let cart = [];
+        let mobileMenuOpen = false;
+        let cartOpen = false;
+
+        // Elements
+        const productsGrid = document.getElementById('products-grid');
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-sidebar-overlay');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalEl = document.getElementById('cart-total');
+        const cartCountEl = document.getElementById('cart-count');
+        const cartFooter = document.getElementById('cart-footer');
+        const navbar = document.getElementById('navbar');
+        const navLogo = document.getElementById('nav-logo');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const cartBtnIcon = document.querySelector('#cart-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Initialization
+        function init() {
+            // Load Cart
+            const savedCart = localStorage.getItem('sheCoutureCart');
+            if (savedCart) cart = JSON.parse(savedCart);
+            
+            // Render Products
+            renderProducts();
+            
+            // Update UI
+            updateCartUI();
+            
+            // Setup Listeners
+            setupListeners();
+            
+            // Icons
+            lucide.createIcons();
+
+            // WhatsApp Button Link
+            const waLink = `https://wa.me/${STORE_INFO.phone}?text=${encodeURIComponent(STORE_INFO.prefilledMessage)}`;
+            document.getElementById('whatsapp-float').setAttribute('href', waLink);
+        }
+
+        // Render Products
+        function renderProducts() {
+            productsGrid.innerHTML = PRODUCTS.map(product => {
+                // Default size selection logic handled in JS by defaulting to index 0 on add
+                const sizesHtml = product.sizes.map((size, index) => 
+                    `<button onclick="selectSize(${product.id}, '${size}')" 
+                             class="size-btn-${product.id} w-8 h-8 text-xs font-medium rounded-full border transition-colors ${index === 0 ? 'bg-brand-dark text-white border-brand-dark' : 'bg-transparent text-brand-dark border-gray-300 hover:border-brand-dark'}" 
+                             data-size="${size}">
+                        ${size}
+                    </button>`
+                ).join('');
+
+                return `
+                <div class="group bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col h-full">
+                    <div class="relative overflow-hidden aspect-[3/4]">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        
+                        <div class="absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur-sm p-4 translate-y-full transition-transform duration-300 group-hover:translate-y-0">
+                            <div class="flex justify-center space-x-2 mb-3" id="sizes-${product.id}">
+                                ${sizesHtml}
+                            </div>
+                            <button onclick="addToCart(${product.id})" class="w-full bg-brand-dark text-white py-2 text-xs uppercase tracking-widest hover:bg-brand-gold transition-colors flex items-center justify-center gap-2">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow">
+                        <p class="text-xs text-gray-500 uppercase tracking-wide mb-1">${product.category}</p>
+                        <h3 class="font-serif text-lg text-brand-dark mb-2 line-clamp-1">${product.name}</h3>
+                        <p class="text-gray-600 text-sm line-clamp-2 mb-4 flex-grow font-light">${product.description}</p>
+                        <div class="mt-auto pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span class="font-semibold text-brand-dark">RD$ ${product.price.toLocaleString()}</span>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+            
+            // Re-run icons for newly added elements
+            lucide.createIcons();
+        }
+
+        // Size Selection Logic (Visual only, state held in DOM for simplicity in this vanilla implementation)
+        window.selectSize = (productId, size) => {
+            const container = document.getElementById(`sizes-${productId}`);
+            const buttons = container.querySelectorAll('button');
+            buttons.forEach(btn => {
+                if (btn.dataset.size === size) {
+                    btn.classList.add('bg-brand-dark', 'text-white', 'border-brand-dark');
+                    btn.classList.remove('bg-transparent', 'text-brand-dark', 'border-gray-300');
+                } else {
+                    btn.classList.remove('bg-brand-dark', 'text-white', 'border-brand-dark');
+                    btn.classList.add('bg-transparent', 'text-brand-dark', 'border-gray-300');
+                }
+            });
+        };
+
+        // Cart Logic
+        window.addToCart = (productId) => {
+            const product = PRODUCTS.find(p => p.id === productId);
+            // Find selected size
+            const container = document.getElementById(`sizes-${productId}`);
+            const selectedBtn = Array.from(container.querySelectorAll('button')).find(btn => btn.classList.contains('bg-brand-dark'));
+            const size = selectedBtn ? selectedBtn.dataset.size : product.sizes[0];
+
+            const existingItem = cart.find(item => item.id === productId && item.selectedSize === size);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    selectedSize: size,
+                    quantity: 1,
+                    cartId: `${productId}-${size}-${Date.now()}`
+                });
+            }
+            
+            saveCart();
+            updateCartUI();
+            openCart();
+        };
+
+        window.removeFromCart = (cartId) => {
+            cart = cart.filter(item => item.cartId !== cartId);
+            saveCart();
+            updateCartUI();
+        };
+
+        function saveCart() {
+            localStorage.setItem('sheCoutureCart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            // Update Count
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountEl.textContent = count;
+            if (count > 0) cartCountEl.classList.remove('hidden');
+            else cartCountEl.classList.add('hidden');
+
+            // Update Items
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-gray-400">
+                        <i data-lucide="shopping-bag" class="w-16 h-16 mb-4 opacity-20"></i>
+                        <p class="text-lg font-light">Tu carrito está vacío</p>
+                         <button onclick="closeCart()" class="mt-4 text-brand-gold font-medium hover:underline">Seguir comprando</button>
+                    </div>`;
+                cartFooter.classList.add('hidden');
+            } else {
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 animate-fade-in">
+                        <div class="w-20 h-24 flex-shrink-0 overflow-hidden rounded-md">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-serif text-brand-dark line-clamp-1">${item.name}</h3>
+                                <p class="text-sm text-gray-500">Talla: ${item.selectedSize}</p>
+                                <p class="text-sm font-semibold text-brand-gold mt-1">RD$ ${item.price.toLocaleString()}</p>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-gray-400">Cant: ${item.quantity}</span>
+                                <button onclick="removeFromCart('${item.cartId}')" class="text-red-400 hover:text-red-600 transition-colors p-1" title="Eliminar">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Update Total
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotalEl.textContent = `RD$ ${total.toLocaleString()}`;
+                cartFooter.classList.remove('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        // Cart Sidebar Toggles
+        function openCart() {
+            cartSidebar.classList.remove('translate-x-full');
+            cartOverlay.classList.remove('opacity-0', 'pointer-events-none');
+            cartOpen = true;
+        }
+
+        window.closeCart = () => {
+            cartSidebar.classList.add('translate-x-full');
+            cartOverlay.classList.add('opacity-0', 'pointer-events-none');
+            cartOpen = false;
+        };
+
+        document.getElementById('cart-btn').addEventListener('click', openCart);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+
+        // Checkout
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) return;
+
+            let message = `Hola ${STORE_INFO.name}, me gustaría realizar el siguiente pedido:%0A%0A`;
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cart.forEach(item => {
+                message += `▪️ ${item.quantity}x ${item.name} (Talla: ${item.selectedSize}) - RD$ ${(item.price * item.quantity).toLocaleString()}%0A`;
+            });
+
+            message += `%0A*TOTAL: RD$ ${total.toLocaleString()}*`;
+            message += `%0A%0AEspero su confirmación. Gracias.`;
+
+            window.open(`https://wa.me/${STORE_INFO.phone}?text=${message}`, '_blank');
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenuOpen = !mobileMenuOpen;
+            if (mobileMenuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                mobileMenuBtn.innerHTML = '<i data-lucide="x" class="w-6 h-6"></i>';
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+            }
+            lucide.createIcons();
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuOpen = false;
+                mobileMenu.classList.add('translate-x-full');
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-6 h-6"></i>';
+                lucide.createIcons();
+            });
+        });
+
+        // Scroll Effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-4');
+                
+                // No longer toggling text classes on the logo since it is an image
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-brand-text');
+                });
+                
+                cartBtnIcon.classList.remove('text-white');
+                cartBtnIcon.classList.add('text-brand-dark');
+                
+                mobileMenuBtn.classList.remove('text-white');
+                mobileMenuBtn.classList.add('text-brand-dark');
+            } else {
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+                navbar.classList.add('bg-transparent', 'py-4');
+                
+                // No longer toggling text classes on the logo since it is an image
+                
+                navLinks.forEach(link => {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-brand-text');
+                });
+
+                cartBtnIcon.classList.add('text-white');
+                cartBtnIcon.classList.remove('text-brand-dark');
+
+                mobileMenuBtn.classList.add('text-white');
+                mobileMenuBtn.classList.remove('text-brand-dark');
+            }
+        });
+
+        // Setup Listeners helper
+        function setupListeners() {
+            // Any dynamic listeners that aren't inline
+        }
+
+        // Run Init
+        init();
+
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
